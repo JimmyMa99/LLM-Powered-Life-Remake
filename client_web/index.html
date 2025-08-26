@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>人生重开模拟器 - 多背景版</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>人生重开模拟器</h1>
+            <h2>多背景世界观版</h2>
+        </header>
+
+        <!-- 游戏阶段容器 -->
+        <div id="game-container">
+            <!-- 初始界面 -->
+            <div id="start-screen" class="game-screen active">
+                <h2>开始新的人生</h2>
+                <div class="button-group">
+                    <button id="new-game-btn" class="primary-btn">开始新游戏</button>
+                    <button id="load-game-btn" class="secondary-btn">加载存档</button>
+                </div>
+            </div>
+
+            <!-- 背景选择界面 -->
+            <div id="background-select-screen" class="game-screen">
+                <h2>选择你的人生背景</h2>
+                <div id="background-types" class="selection-grid">
+                    <!-- 背景类型将通过JS动态添加 -->
+                </div>
+                <div class="custom-background hidden" id="custom-background-form">
+                    <h3>自定义背景</h3>
+                    <div class="form-group">
+                        <label for="background-name">背景名称:</label>
+                        <input type="text" id="background-name" placeholder="例如: 赛博朋克">
+                    </div>
+                    <div class="form-group">
+                        <label for="background-hint">背景提示词:</label>
+                        <textarea id="background-hint" placeholder="描述你想要的世界观，例如: 在2077年的夜之城，高科技与低生活并存..."></textarea>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="random-background-btn" class="secondary-btn">随机背景</button>
+                    <button id="custom-background-btn" class="secondary-btn">自定义背景</button>
+                    <button id="confirm-background-btn" class="primary-btn">确认选择</button>
+                    <button id="back-to-start-btn" class="text-btn">返回</button>
+                </div>
+            </div>
+
+            <!-- 游戏主界面 -->
+            <div id="main-game-screen" class="game-screen">
+                <div class="game-header">
+                    <div class="age-info">
+                        <span id="current-age">0</span>岁
+                        <span id="current-stage">(童年)</span>
+                    </div>
+                    <div class="button-group">
+                        <button id="save-game-btn" class="small-btn">保存</button>
+                        <button id="exit-game-btn" class="small-btn">退出</button>
+                    </div>
+                </div>
+
+                <div class="attributes-panel">
+                    <h3>属性面板</h3>
+                    <div id="attributes-container">
+                        <!-- 属性将通过JS动态添加 -->
+                    </div>
+                </div>
+
+                <div class="game-content">
+                    <div id="event-container" class="content-panel">
+                        <h3>人生事件</h3>
+                        <div id="event-description" class="description-box"></div>
+                        <button id="generate-event-btn" class="action-btn">生成事件</button>
+                    </div>
+
+                    <div id="options-container" class="content-panel">
+                        <h3>可选操作</h3>
+                        <div id="options-list">
+                            <!-- 选项将通过JS动态添加 -->
+                        </div>
+                    </div>
+
+                    <div id="result-container" class="content-panel">
+                        <h3>事件结果</h3>
+                        <div id="result-description" class="description-box"></div>
+                        <div id="attribute-changes" class="attribute-changes"></div>
+                        <button id="continue-btn" class="action-btn hidden">继续</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 人生总结界面 -->
+            <div id="summary-screen" class="game-screen">
+                <h2>人生总结</h2>
+                <div id="life-summary" class="description-box"></div>
+                <div id="final-score" class="final-score"></div>
+                <div class="button-group">
+                    <button id="restart-game-btn" class="primary-btn">重新开始</button>
+                </div>
+            </div>
+
+            <!-- 加载中提示 -->
+            <div id="loading-overlay" class="hidden">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">正在生成内容...</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>LLM驱动的人生重开模拟器 - 多背景世界观版</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
